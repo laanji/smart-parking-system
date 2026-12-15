@@ -1,5 +1,7 @@
 # RUSH — розумне паркування
 
+Репозиторій: [laanji/smart-parking-system](https://github.com/laanji/smart-parking-system).
+
 Локальний навчальний проєкт: C# / ASP.NET Core 10, SQL Server / T-SQL, HTML, CSS та JavaScript. Назва читається «руш». Карта завантажує тайли OpenStreetMap через інтернет; сайт і БД працюють на комп’ютері.
 
 ## Запуск
@@ -153,7 +155,7 @@ API-перевірки запускають власний сервер і ст�
 - [Архітектура](docs/architecture.svg)
 - [ER у Mermaid](database/ER.mmd)
 
-Пояснювальна записка Word/PDF та презентація готуються після завершення програмної частини.
+Матеріали захисту: пояснювальна записка [Word](docs/coursework/explanatory-note.docx) і [PDF](docs/coursework/explanatory-note.pdf), [презентація](docs/coursework/defense.pptx), [посібник із проєкту та захисту](docs/coursework/project-guide.docx), повна ER-діаграма [PDF](docs/coursework/database-er.pdf) і [SVG](docs/coursework/database-er.svg), [SQL для показу БД](docs/coursework/database-demo.sql). На слайді 6 презентації залишено порожню область для демонстраційного відео.
 
 ## Узгодженість доступу, обладнання й історії
 
