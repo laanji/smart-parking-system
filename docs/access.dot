@@ -1,0 +1,14 @@
+digraph Access {
+graph [rankdir=LR,bgcolor="white",pad=".3",nodesep=".45",ranksep=".7"];
+node [shape=box,style="rounded,filled",fontname="Arial",fillcolor="#f0f5e8",color="#a3b58e",margin=".18,.12"];
+edge [color="#738465",arrowsize=.7];
+road [label="Основна дорога",fillcolor="#e0e6db"];
+entry [label="Заїзд у кишеню"];
+wait [label="Зона короткої зупинки\nРеєстрація / перевірений акаунт\nВибір місця й дозвіл",fillcolor="#dcff66"];
+lane [label="Внутрішній проїзд"];
+spot1 [label="Місце №1\nБлокіратор + датчик"];
+spot2 [label="Місце №2\nБлокіратор + датчик"];
+spot3 [label="Місце №3\nБлокіратор + датчик"];
+exit [label="Виїзд / об’їзд\nбез оформлення стоянки"];
+road->entry->wait->lane;lane->spot1;lane->spot2;lane->spot3;spot1->lane;spot2->lane;spot3->lane;lane->exit->road;
+}

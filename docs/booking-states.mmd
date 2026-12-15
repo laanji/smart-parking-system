@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Active: резерв на 15 хвилин
+    Active --> Cancelled: скасування водієм або блокування місця
+    Active --> Expired: серверний час досяг ExpiresAt
+    Active --> Fulfilled: підтвердження прибуття і стабільний заїзд
+    Cancelled --> [*]
+    Expired --> [*]
+    Fulfilled --> [*]

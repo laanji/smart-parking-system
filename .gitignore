@@ -1,0 +1,20 @@
+**/bin/
+**/obj/
+.vs/
+.local/
+*.user
+*.log
+appsettings.Local.json
+
+# Local credentials, database files and certificates
+.env
+.env.*
+!.env.example
+*.bak
+*.mdf
+*.ldf
+*.pfx
+*.p12
+*.key
+*.pem
+~$*

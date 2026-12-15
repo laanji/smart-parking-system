@@ -1,0 +1,22 @@
+stateDiagram-v2
+    [*] --> Pending: Перевірені місце, власне авто, ціна й період
+    Pending --> Active: Оплата в тій самій транзакції
+    Active --> Cancelled: Скасування після виїзду + окреме повернення
+    Active --> Expired: Серверний worker / EffectiveEndAt
+    Cancelled --> [*]
+    Expired --> [*]
+    note right of Pending
+        Невдала покупка відкочується повністю.
+        Pending не публікується як придбаний договір.
+    end note
+    note right of Active
+        UI показує Upcoming до StartAt,
+        Active від StartAt до EffectiveEndAt.
+        Підтвердження прибуття на 15 хвилин
+        не змінює стан договору.
+        Кожен заїзд створює окрему сесію.
+    end note
+    note left of Cancelled
+        Історія договору й оплати зберігається.
+        Повторне скасування не створює дубль повернення.
+    end note

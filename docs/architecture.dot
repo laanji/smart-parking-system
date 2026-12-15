@@ -1,0 +1,15 @@
+digraph Architecture {
+graph [rankdir=LR,bgcolor="white",pad=".3"];
+node [shape=box,style="rounded,filled",fontname="Arial",fillcolor="#f0f5e8",color="#a3b58e"];
+browser [label="HTML / CSS / JS\nВодій · Оператор · Адміністратор"];
+api [label="ASP.NET Core API\nCookie · CSRF · ролі",fillcolor="#dcff66"];
+domain [label="Domain\nІнтервали · хвилини · тариф ×4"];
+store [label="Infrastructure\nТранзакції · резерви · доступ"];
+sql [label="SQL Server / T-SQL\n48 таблиць · FK · CHECK · тригери"];
+worker [label="StateWorker / BarrierWorker / DemoHeartbeatWorker\nПідтвердження · таймери · заміни"];
+sensor [label="Емулятор датчика\nПрисутність / відсутність"];
+barrier [label="Емулятор блокіратора\nКоманда / ACK / несправність"];
+camera [label="Емулятор камери\nУже розпізнаний номер"];
+payment [label="Емулятор платежів і пошти\nТестові перевірки без реальних грошей"];
+browser->api;api->domain;api->store;store->sql;worker->store;sensor->api;barrier->api;camera->api;api->payment;
+}

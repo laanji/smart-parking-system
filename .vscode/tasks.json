@@ -1,0 +1,1 @@
+{"version":"2.0.0","tasks":[{"label":"build","type":"process","command":"dotnet","args":["build","src/Web/Web.csproj"],"problemMatcher":"$msCompile"},{"label":"Unit checks","type":"process","command":"dotnet","args":["run","--project","tests/Tests"],"problemMatcher":"$msCompile"}]}

@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {syncPresentation,isSectionData} from '../../src/Web/wwwroot/js/sync-state.js';
+const now=1_000_000;
+const baseline={online:true,connected:true,lastDataAt:now-2000,lastSignalAt:now-1000,now};
+test('fresh successful page data is shown as current',()=>assert.equal(syncPresentation(baseline).state,'fresh'));
+test('offline status wins over recent data',()=>assert.equal(syncPresentation({...baseline,online:false}).state,'offline'));
+test('server failure retains age but never labels cached data fresh',()=>{const p=syncPresentation({...baseline,connected:false});assert.equal(p.state,'reconnecting');assert.equal(p.age,2);});
+test('connected socket alone does not mean page data loaded',()=>assert.equal(syncPresentation({...baseline,lastDataAt:null}).state,'waiting'));
+test('old page data becomes stale despite live events',()=>assert.equal(syncPresentation({...baseline,lastDataAt:now-46000}).state,'stale'));
+test('a silent change feed makes displayed data stale',()=>assert.equal(syncPresentation({...baseline,lastSignalAt:now-46000}).state,'stale'));
+test('clock moving backwards cannot produce negative age',()=>assert.equal(syncPresentation({...baseline,lastDataAt:now+1000}).age,0));
+test('notification polling does not renew parking-map freshness',()=>assert.equal(isSectionData('/notifications','home'),false));
+test('wallet writes do not count as refreshed wallet contents',()=>{assert.equal(isSectionData('/wallet/top-up','wallet'),false);assert.equal(isSectionData('/wallet','wallet'),true);});
+test('zone quote is distinct from displayed parking catalog',()=>{assert.equal(isSectionData('/bookings/quote','home'),false);assert.equal(isSectionData('/zones?cityId=1','home'),true);});
+test('staff support search refreshes support section only',()=>{assert.equal(isSectionData('/operator/tickets/search?q=abc','support'),true);assert.equal(isSectionData('/operator/tickets/search?q=abc','trips'),false);});
+test('timeline dialog query cannot renew operator table freshness',()=>assert.equal(isSectionData('/operator/spots/1/timeline','operator'),false));

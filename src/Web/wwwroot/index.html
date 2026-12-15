@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d7ff45">
+<meta name="description" content="Знайдіть паркувальне місце в Києві та Львові, забронюйте його та стежте за стоянкою.">
+<title>RUSH — парковки Києва та Львова</title>
+<link rel="icon" href="/assets/favicon.svg?v=rush" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/css/site.css">
+<script defer src="/vendor/leaflet.js"></script>
+<script type="module" src="/js/app.js?v=20261210-consistency3"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header id="header" class="site-header"></header>
+<div id="sync-status" class="sync-status" role="group" aria-label="Актуальність даних" data-state="waiting"><span class="sync-dot" aria-hidden="true"></span><span class="sr-only" role="status" data-sync-announcement></span><span data-sync-text>Підключаємося…</span><span data-sync-detail class="sync-detail"></span><button type="button" class="text-btn" hidden>Оновити</button></div>
+<main id="main" tabindex="-1"><div class="loading">Завантажуємо парковки…</div></main>
+<footer class="site-footer"><a class="wordmark" href="#home" aria-label="RUSH (руш) — головна"><img class="brand-logo" src="/assets/logo.svg" alt="RUSH" width="136" height="34"></a><span>Демонстраційні дані · Київ та Львів</span><a href="#help">Допомога</a></footer>
+<dialog id="auth-dialog" class="dialog auth-dialog"></dialog>
+<dialog id="zone-dialog" class="dialog zone-dialog"></dialog>
+<dialog id="receipt-dialog" class="dialog receipt-dialog"></dialog>
+<dialog id="journey-dialog" class="dialog"></dialog>
+<dialog id="catalog-dialog" class="dialog catalog-dialog"></dialog>
+<dialog id="confirm-dialog" class="dialog confirm-dialog"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

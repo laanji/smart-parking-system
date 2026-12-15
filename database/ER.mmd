@@ -1,0 +1,595 @@
+erDiagram
+    AuditLog {
+        bigint Id PK
+        int UserId FK "nullable"
+        varchar Action
+        varchar EntityType
+        int EntityId "nullable"
+        nvarchar Detail
+        datetime2 CreatedAt
+    }
+    BarrierCommands {
+        uniqueidentifier Id PK
+        int BarrierId FK
+        int UserId FK "nullable"
+        int BookingId FK "nullable"
+        int LeaseId FK "nullable"
+        uniqueidentifier RequestKey
+        varchar Target
+        varchar Status
+        datetime2 CreatedAt
+        datetime2 ExpiresAt
+        datetime2 CompletedAt "nullable"
+        datetime2 ValidUntil "nullable"
+        datetime2 ConsumedAt "nullable"
+        nvarchar Error "nullable"
+    }
+    BarrierEvents {
+        bigint Id PK
+        uniqueidentifier EventId
+        int BarrierId FK
+        bigint Sequence
+        uniqueidentifier CommandId FK "nullable"
+        varchar State
+        bit Accepted
+        datetime2 ReceivedAt
+        uniqueidentifier DeviceSessionId FK "nullable"
+    }
+    BookingAvailabilityChecks {
+        int Id PK
+        int BookingId FK
+        datetime2 ScheduledAt
+        datetime2 CheckedAt
+        varchar Result
+        nvarchar Reason
+    }
+    BookingChanges {
+        bigint Id PK
+        int BookingId FK
+        int UserId FK
+        uniqueidentifier RequestKey
+        datetime2 OldScheduledAt
+        datetime2 NewScheduledAt
+        decimal OldRate
+        decimal NewRate
+        datetime2 CreatedAt
+        varchar ChangeKind
+        datetime2 OldEndsAt "nullable"
+        datetime2 NewEndsAt "nullable"
+    }
+    BookingFees {
+        int Id PK
+        int BookingId FK
+        int UserId FK
+        decimal Amount
+        datetime2 CreatedAt
+    }
+    Bookings {
+        int Id PK
+        int UserId FK
+        int SpotId FK
+        int VehicleId FK "nullable"
+        varchar Status
+        datetime2 CreatedAt
+        datetime2 ExpiresAt
+        datetime2 ArrivalConfirmedAt "nullable"
+        datetime2 ClosedAt "nullable"
+        varchar Reference
+        nvarchar CancelReason "nullable"
+        datetime2 ScheduledAt
+        int TariffId FK "nullable"
+        decimal ReservedRate
+        decimal NoShowFee
+        bit FinancialVersion
+        bit ServiceIssue
+        uniqueidentifier RequestKey "nullable"
+        datetime2 EndsAt "nullable"
+        tinyint BillingVersion
+        bit IsOpenEnded
+    }
+    CameraEvents {
+        uniqueidentifier EventId PK
+        int ZoneId FK
+        int BookingId FK "nullable"
+        nvarchar Plate
+        bit Accepted
+        uniqueidentifier CommandId FK "nullable"
+        nvarchar Reason
+        datetime2 ReceivedAt
+        int LeaseId FK "nullable"
+        int UserId FK "nullable"
+    }
+    CardVerifications {
+        bigint Id PK
+        int UserId FK
+        uniqueidentifier RequestKey
+        int PaymentMethodId FK "nullable"
+        varchar Scenario
+        decimal Amount
+        decimal ReturnedAmount
+        datetime2 CreatedAt
+    }
+    Cities {
+        int Id PK
+        varchar Code
+        nvarchar Name
+        float Latitude
+        float Longitude
+    }
+    DemoSeedHistory {
+        varchar Name PK
+        datetime2 AppliedAt
+    }
+    DeviceSessions {
+        uniqueidentifier Id PK
+        int SensorId FK "nullable"
+        int BarrierId FK "nullable"
+        datetime2 StartedAt
+        datetime2 ClosedAt "nullable"
+    }
+    EmailVerificationTokens {
+        bigint Id PK
+        int UserId FK
+        char TokenHash
+        datetime2 CreatedAt
+        datetime2 ExpiresAt
+        datetime2 UsedAt "nullable"
+    }
+    Favorites {
+        int UserId PK,FK
+        int ZoneId PK,FK
+        datetime2 CreatedAt
+    }
+    FeeRefunds {
+        int Id PK
+        int FeeId FK
+        int UserId FK
+        int TicketId FK
+        decimal Amount
+        nvarchar Reason
+        int ApprovedBy FK
+        datetime2 CreatedAt
+    }
+    Incidents {
+        int Id PK
+        int SpotId FK
+        int BookingId FK "nullable"
+        varchar Type
+        datetime2 CreatedAt
+        datetime2 ResolvedAt "nullable"
+        int ResolvedBy FK "nullable"
+        nvarchar Resolution "nullable"
+        int ReportedBy FK "nullable"
+        nvarchar Description "nullable"
+        int LeaseId FK "nullable"
+    }
+    LeaseReceipts {
+        int Id PK
+        int LeaseId FK
+        decimal Amount
+        varchar Reference
+        datetime2 IssuedAt
+        varchar SettlementMethod
+    }
+    LeaseRefunds {
+        int Id PK
+        int ReceiptId FK
+        decimal Amount
+        varchar Reference
+        datetime2 RefundedAt
+    }
+    Leases {
+        int Id PK
+        int UserId FK
+        int VehicleId FK "nullable"
+        int SpotId FK
+        date StartDate
+        date EndDate
+        datetime2 StartAt
+        datetime2 EndAt
+        datetime2 EffectiveEndAt
+        decimal Price
+        varchar Status
+        datetime2 CreatedAt
+        datetime2 ArrivalConfirmedAt "nullable"
+        datetime2 CancelledAt "nullable"
+        nvarchar CancelReason "nullable"
+    }
+    MaintenanceWindows {
+        int Id PK
+        int ZoneId FK
+        datetime2 StartsAt
+        datetime2 EndsAt
+        nvarchar Reason
+        int CreatedBy FK
+        datetime2 CreatedAt
+        datetime2 CancelledAt "nullable"
+    }
+    Notifications {
+        bigint Id PK
+        int UserId FK
+        varchar EventKey
+        nvarchar Message
+        varchar Link
+        datetime2 CreatedAt
+        datetime2 ReadAt "nullable"
+    }
+    ParkingBarriers {
+        int Id PK,FK
+        int SpotId FK
+        varchar SerialNumber
+        bit IsSimulated
+        bit IsEnabled
+        varchar State
+        datetime2 LastSeenAt "nullable"
+        bigint LastSequence
+        uniqueidentifier DeviceSessionId FK "nullable"
+    }
+    ParkingSessions {
+        int Id PK
+        int SpotId FK
+        int BookingId FK "nullable"
+        int UserId FK "nullable"
+        int VehicleId FK "nullable"
+        int TariffId FK
+        decimal HourlyRate
+        datetime2 EntryAt
+        datetime2 ExitAt "nullable"
+        int BillableMinutes "nullable"
+        decimal TotalCost "nullable"
+        int LeaseId FK "nullable"
+        int CoveredSeconds
+        bit NeedsReview
+        nvarchar ReviewReason "nullable"
+        datetime2 ReviewedAt "nullable"
+        int ReviewedBy FK "nullable"
+        varchar IdentityState
+        bit BillingWaived
+        bit ManualIdentified
+        int ReplacesSessionId FK "nullable"
+        datetime2 RecordedAt
+        datetime2 PlannedEndAt "nullable"
+        tinyint BillingVersion
+        int RegularMinutes "nullable"
+        int OvertimeMinutes "nullable"
+        decimal RegularCost "nullable"
+        decimal OvertimeCost "nullable"
+        uniqueidentifier AccessCommandId FK "nullable"
+    }
+    PasswordResetTokens {
+        bigint Id PK
+        int UserId FK
+        char TokenHash
+        datetime2 CreatedAt
+        datetime2 ExpiresAt
+        datetime2 UsedAt "nullable"
+    }
+    PaymentMethods {
+        int Id PK
+        int UserId FK
+        varchar ProviderToken
+        varchar Brand
+        char Last4
+        varchar Status
+        datetime2 CreatedAt
+        datetime2 VerifiedAt
+    }
+    Roles {
+        varchar Code PK
+        nvarchar Name
+    }
+    SchemaMigrations {
+        int Version PK
+        datetime2 AppliedAt
+    }
+    SensorEvents {
+        bigint Id PK
+        uniqueidentifier EventId
+        int SensorId FK
+        bigint Sequence
+        bit Occupied
+        datetime2 ReceivedAt
+        bit Accepted
+        uniqueidentifier DeviceSessionId FK "nullable"
+    }
+    Sensors {
+        int Id PK,FK
+        int SpotId FK
+        varchar SerialNumber
+        bit IsSimulated
+        bit IsEnabled
+        bit RawOccupied
+        bit StableOccupied "nullable"
+        datetime2 PendingSince
+        datetime2 LastSeenAt "nullable"
+        bigint LastSequence
+        int BatteryPercent
+        uniqueidentifier DeviceSessionId FK "nullable"
+    }
+    ServiceInterruptions {
+        int Id PK
+        datetime2 StartedAt
+        datetime2 EndedAt
+        uniqueidentifier DetectedBy FK
+        nvarchar Reason
+    }
+    ServiceReplacements {
+        int Id PK
+        int UserId FK
+        int BookingId FK "nullable"
+        int LeaseId FK "nullable"
+        int OldSpotId FK
+        int NewSpotId FK
+        int OfferedBy FK "nullable"
+        nvarchar Reason
+        varchar Status
+        datetime2 CreatedAt
+        datetime2 RespondedAt "nullable"
+        decimal OfferedRate "nullable"
+        datetime2 OfferExpiresAt "nullable"
+        bit IsAutomatic
+        int DistanceMeters "nullable"
+    }
+    ServiceRuns {
+        uniqueidentifier Id PK
+        datetime2 StartedAt
+        datetime2 LastHeartbeatAt
+        datetime2 StoppedAt "nullable"
+    }
+    SessionDisputes {
+        int Id PK
+        int UserId FK
+        int BookingId FK "nullable"
+        int SessionId FK "nullable"
+        nvarchar Reason
+        varchar Status
+        datetime2 CreatedAt
+        datetime2 ResolvedAt "nullable"
+        int ResolvedBy FK "nullable"
+        nvarchar Resolution "nullable"
+        int NewUserId FK "nullable"
+        int NewVehicleId FK "nullable"
+        int ResolutionSessionId FK "nullable"
+    }
+    SessionReceipts {
+        int Id PK
+        int SessionId FK
+        decimal Amount
+        varchar SettlementMethod
+        datetime2 IssuedAt
+        varchar Reference
+    }
+    SessionRefunds {
+        int Id PK
+        int SessionId FK
+        int UserId FK
+        int DisputeId FK
+        decimal Amount
+        int ApprovedBy FK
+        nvarchar Reason
+        datetime2 CreatedAt
+    }
+    Spots {
+        int Id PK
+        int ZoneId FK
+        varchar Number
+        varchar TypeCode FK
+        bit IsBlocked
+        nvarchar BlockReason "nullable"
+        bit IsActive
+    }
+    SpotTypes {
+        varchar Code PK
+        nvarchar Name
+    }
+    SupportMessages {
+        bigint Id PK
+        int TicketId FK
+        int AuthorId FK
+        nvarchar Body
+        datetime2 CreatedAt
+    }
+    SupportTickets {
+        int Id PK
+        int UserId FK
+        varchar Kind
+        int FeeId FK "nullable"
+        nvarchar Subject
+        varchar Status
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+    }
+    Tariffs {
+        int Id PK
+        int ZoneId FK
+        decimal HourlyRate
+        datetime2 ValidFrom
+        datetime2 ValidTo "nullable"
+    }
+    UserRoles {
+        int UserId PK,FK
+        varchar RoleCode PK,FK
+    }
+    Users {
+        int Id PK,FK
+        nvarchar Email
+        nvarchar PasswordHash
+        bit IsBlocked
+        datetime2 CreatedAt
+        int DefaultVehicleId FK "nullable"
+        int SecurityVersion
+        nvarchar FirstName "nullable"
+        nvarchar LastName "nullable"
+        nvarchar Patronymic "nullable"
+        nvarchar LegacyDisplayName "nullable"
+        nvarchar FullName "computed; nullable"
+        bit NameNeedsReview "computed; nullable"
+        datetime2 EmailVerifiedAt "nullable"
+    }
+    VehicleAccess {
+        int VehicleId PK,FK
+        int UserId PK,FK
+        nvarchar Label "nullable"
+        bit IsActive
+        varchar AccessRole
+        datetime2 CreatedAt
+        datetime2 RevokedAt "nullable"
+    }
+    VehicleInvitations {
+        int Id PK
+        int VehicleId FK
+        int InviterId FK
+        int RecipientId FK
+        varchar Status
+        datetime2 CreatedAt
+        datetime2 ExpiresAt
+        datetime2 RespondedAt "nullable"
+    }
+    Vehicles {
+        int Id PK
+        nvarchar Plate
+        char CountryCode
+    }
+    WalletEntries {
+        bigint Id PK
+        int UserId FK
+        varchar Kind
+        decimal Amount
+        varchar OperationKey
+        int SessionId FK "nullable"
+        int LeaseId FK "nullable"
+        int FeeId FK "nullable"
+        datetime2 CreatedAt
+    }
+    WalletHolds {
+        int Id PK
+        int UserId FK
+        int BookingId FK "nullable"
+        int SessionId FK "nullable"
+        decimal Amount
+        varchar Status
+        datetime2 CreatedAt
+        datetime2 ReleasedAt "nullable"
+    }
+    Zones {
+        int Id PK
+        nvarchar Name
+        nvarchar Address
+        nvarchar District
+        nvarchar Description
+        geography Location
+        bit IsCovered
+        bit IsActive
+        int CityId FK
+        decimal MonthlyRate "nullable"
+        bit HasEntryCamera
+        bit HasArrivalPocket
+    }
+    Users o|--o{ AuditLog : "UserId"
+    ParkingBarriers ||--o{ BarrierCommands : "BarrierId"
+    Bookings o|--o{ BarrierCommands : "BookingId"
+    Leases o|--o{ BarrierCommands : "LeaseId"
+    Users o|--o{ BarrierCommands : "UserId"
+    ParkingBarriers ||--o{ BarrierEvents : "BarrierId"
+    Bookings ||--o{ BookingAvailabilityChecks : "BookingId"
+    Users ||--o{ BookingChanges : "UserId"
+    Users ||--o{ BookingFees : "UserId"
+    Spots ||--o{ Bookings : "SpotId"
+    Tariffs o|--o{ Bookings : "TariffId"
+    Users ||--o{ Bookings : "UserId"
+    Vehicles o|--o{ Bookings : "VehicleId"
+    Bookings o|--o{ CameraEvents : "BookingId"
+    Leases o|--o{ CameraEvents : "LeaseId"
+    Users o|--o{ CameraEvents : "UserId"
+    Zones ||--o{ CameraEvents : "ZoneId"
+    Users ||--o{ CardVerifications : "UserId"
+    ParkingBarriers o|--o{ DeviceSessions : "BarrierId"
+    Sensors o|--o{ DeviceSessions : "SensorId"
+    Users ||--o{ EmailVerificationTokens : "UserId"
+    Users ||--o{ Favorites : "UserId"
+    Zones ||--o{ Favorites : "ZoneId"
+    Users ||--o{ FeeRefunds : "ApprovedBy"
+    Users ||--o{ FeeRefunds : "UserId"
+    Bookings o|--o{ Incidents : "BookingId"
+    Leases o|--o{ Incidents : "LeaseId"
+    Users o|--o{ Incidents : "ReportedBy"
+    Users o|--o{ Incidents : "ResolvedBy"
+    Spots ||--o{ Incidents : "SpotId"
+    Leases ||--o| LeaseReceipts : "LeaseId"
+    LeaseReceipts ||--o| LeaseRefunds : "ReceiptId"
+    Spots ||--o{ Leases : "SpotId"
+    Users ||--o{ Leases : "UserId"
+    Users ||--o{ MaintenanceWindows : "CreatedBy"
+    Zones ||--o{ MaintenanceWindows : "ZoneId"
+    Users ||--o{ Notifications : "UserId"
+    Spots ||--o| ParkingBarriers : "SpotId"
+    ParkingSessions o|--o| ParkingSessions : "ReplacesSessionId"
+    Users o|--o{ ParkingSessions : "ReviewedBy"
+    Spots ||--o{ ParkingSessions : "SpotId"
+    Tariffs ||--o{ ParkingSessions : "TariffId"
+    Users o|--o{ ParkingSessions : "UserId"
+    Vehicles o|--o{ ParkingSessions : "VehicleId"
+    Users ||--o{ PasswordResetTokens : "UserId"
+    Users ||--o{ PaymentMethods : "UserId"
+    ParkingSessions ||--o| SessionReceipts : "SessionId"
+    Sensors ||--o{ SensorEvents : "SensorId"
+    Spots ||--o| Sensors : "SpotId"
+    ServiceRuns ||--o{ ServiceInterruptions : "DetectedBy"
+    Bookings o|--o{ ServiceReplacements : "BookingId"
+    Leases o|--o{ ServiceReplacements : "LeaseId"
+    Spots ||--o{ ServiceReplacements : "NewSpotId"
+    Users o|--o{ ServiceReplacements : "OfferedBy"
+    Spots ||--o{ ServiceReplacements : "OldSpotId"
+    Users ||--o{ ServiceReplacements : "UserId"
+    Bookings o|--o{ SessionDisputes : "BookingId"
+    Users o|--o{ SessionDisputes : "NewUserId"
+    Users o|--o{ SessionDisputes : "ResolvedBy"
+    ParkingSessions o|--o{ SessionDisputes : "ResolutionSessionId"
+    ParkingSessions o|--o{ SessionDisputes : "SessionId"
+    Users ||--o{ SessionDisputes : "UserId"
+    VehicleAccess o|--o{ SessionDisputes : "NewVehicleId,NewUserId"
+    Users ||--o{ SessionRefunds : "ApprovedBy"
+    SessionDisputes ||--o| SessionRefunds : "DisputeId"
+    ParkingSessions ||--o| SessionRefunds : "SessionId,UserId"
+    SpotTypes ||--o{ Spots : "TypeCode"
+    Zones ||--o{ Spots : "ZoneId"
+    Users ||--o{ SupportMessages : "AuthorId"
+    SupportTickets ||--o{ SupportMessages : "TicketId"
+    Users ||--o{ SupportTickets : "UserId"
+    Zones ||--o{ Tariffs : "ZoneId"
+    Roles ||--o{ UserRoles : "RoleCode"
+    Users ||--o{ UserRoles : "UserId"
+    Users ||--o{ VehicleAccess : "UserId"
+    Vehicles ||--o{ VehicleAccess : "VehicleId"
+    Users ||--o{ VehicleInvitations : "InviterId"
+    Users ||--o{ VehicleInvitations : "RecipientId"
+    Vehicles ||--o{ VehicleInvitations : "VehicleId"
+    Users ||--o{ WalletEntries : "UserId"
+    Users ||--o{ WalletHolds : "UserId"
+    Cities ||--o{ Zones : "CityId"
+    DeviceSessions o|--o| ParkingBarriers : "DeviceSessionId,Id"
+    BarrierCommands o|--o{ BarrierEvents : "CommandId,BarrierId"
+    DeviceSessions o|--o{ BarrierEvents : "DeviceSessionId,BarrierId"
+    VehicleAccess o|--o{ Bookings : "VehicleId,UserId"
+    BarrierCommands o|--o{ CameraEvents : "CommandId,BookingId"
+    BarrierCommands o|--o{ CameraEvents : "CommandId,LeaseId"
+    BarrierCommands o|--o{ CameraEvents : "CommandId,UserId"
+    PaymentMethods o|--o{ CardVerifications : "PaymentMethodId,UserId"
+    Bookings ||--o{ BookingChanges : "BookingId,UserId"
+    Bookings ||--o| BookingFees : "BookingId,UserId"
+    Bookings o|--o| WalletHolds : "BookingId,UserId"
+    ParkingSessions o|--o| WalletHolds : "SessionId,UserId"
+    VehicleAccess o|--o{ Leases : "VehicleId,UserId"
+    BookingFees ||--o| FeeRefunds : "FeeId,UserId"
+    SupportTickets ||--o| FeeRefunds : "TicketId,FeeId,UserId"
+    DeviceSessions o|--o| Sensors : "DeviceSessionId,Id"
+    DeviceSessions o|--o{ SensorEvents : "DeviceSessionId,SensorId"
+    BarrierCommands o|--o{ ParkingSessions : "AccessCommandId"
+    Bookings o|--o| ParkingSessions : "BookingId,SpotId,UserId,VehicleId"
+    Leases o|--o{ ParkingSessions : "LeaseId,UserId"
+    VehicleAccess o|--o{ ParkingSessions : "VehicleId,UserId"
+    BookingFees o|--o| SupportTickets : "FeeId,UserId"
+    VehicleAccess o|--o| Users : "DefaultVehicleId,Id"
+    BookingFees o|--o{ WalletEntries : "FeeId,UserId"
+    Leases o|--o{ WalletEntries : "LeaseId,UserId"
+    ParkingSessions o|--o{ WalletEntries : "SessionId,UserId"

@@ -1,0 +1,1 @@
+{"version":"0.2.0","configurations":[{"name":"Local website","type":"coreclr","request":"launch","preLaunchTask":"build","program":"${workspaceFolder}/src/Web/bin/Debug/net10.0/Web.dll","cwd":"${workspaceFolder}","console":"integratedTerminal","stopAtEntry":false,"serverReadyAction":{"action":"openExternally","pattern":"Now listening on:\\s+(https?://\\S+)"}}]}
