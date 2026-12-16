@@ -99,6 +99,7 @@ static class HardeningChecks
         try{await db.Execute("DELETE dbo.AuditLog WHERE Id=(SELECT MIN(Id) FROM dbo.AuditLog)");check(false,"audit delete guarded");}catch(SqlException){check(true,"audit guard also blocks ordinary direct privileged DML");}
         try{await db.Execute("INSERT dbo.Vehicles(Plate) VALUES('invalid plate')");check(false,"canonical identity guard");}catch(SqlException e)when(e.Number==547){check(true,"SQL rejects an unnormalized vehicle number");}
         await HardeningRecoveryChecks.Run(root,cs,check);
+        await AuthCookieChecks.Run(root,origin,check);
     }
     internal static async Task<JsonElement> Good(Client c,string path,object body){var r=await c.PostReady(path,body);if(!r.IsSuccessStatusCode)throw new Exception(path+" "+r.StatusCode+" "+await r.Content.ReadAsStringAsync());return await Client.Json(r);}
     private static async Task Wait(Func<Task<bool>> condition){for(var i=0;i<50;i++){if(await condition())return;await Task.Delay(400);}throw new Exception("Hardening transition timed out.");}

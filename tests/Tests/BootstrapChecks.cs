@@ -44,6 +44,15 @@ static class BootstrapChecks
             check(await db.Scalar<int>("SELECT COUNT(*) FROM dbo.Users") == 3 &&
                 await db.Scalar<int>("SELECT COUNT(*) FROM dbo.Zones") == 17,
                 "second initialization preserves seed without duplication");
+            var seedCredentials = File.ReadAllBytes(Path.Combine(testRoot, ".local", "demo-credentials.txt"));
+            await db.Execute("DISABLE TRIGGER dbo.TR_VehicleAccess_History ON dbo.VehicleAccess; DELETE dbo.VehicleAccess; ENABLE TRIGGER dbo.TR_VehicleAccess_History ON dbo.VehicleAccess; DELETE dbo.UserRoles; DELETE dbo.Users;");
+            await DatabaseBootstrapper.Initialize(store, testRoot, true);
+            check(await db.Scalar<int>("SELECT COUNT(*) FROM dbo.Users") == 0,
+                "restart after account cleanup does not recreate demo users");
+            check(await db.Scalar<int>("SELECT COUNT(*) FROM dbo.Zones") == 17 && await db.Scalar<int>("SELECT COUNT(*) FROM dbo.Spots") == 382,
+                "restart with empty users preserves the existing parking catalog without duplication");
+            check(seedCredentials.SequenceEqual(File.ReadAllBytes(Path.Combine(testRoot, ".local", "demo-credentials.txt"))),
+                "account cleanup does not regenerate credentials on restart");
             check(before.SequenceEqual(File.Exists(originalCredentials) ? File.ReadAllBytes(originalCredentials) : []),
                 "bootstrap test does not overwrite real demo credentials");
         }

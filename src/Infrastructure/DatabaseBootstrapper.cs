@@ -50,7 +50,7 @@ public static class DatabaseBootstrapper
         }
         if (!demo) return;
         await using var check = await store.Open();
-        if (await check.Scalar<int>("SELECT COUNT(*) FROM dbo.Users") > 0)
+        if (await check.Scalar<int>("SELECT COUNT(*) FROM dbo.Users") > 0 || await check.Scalar<int>("SELECT COUNT(*) FROM dbo.Zones") > 0)
         {
             await DemoExpansion.Apply(store);
             return;

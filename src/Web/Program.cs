@@ -36,7 +36,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
         var user = await store.FindUser(c.Principal?.FindFirstValue(ClaimTypes.Email) ?? "");
         var current = c.Principal?.FindAll(ClaimTypes.Role).Select(x => x.Value).Order().ToArray() ?? [];
-        if (user == null || user.IsBlocked || c.Principal?.FindFirstValue("session-version") != user.SecurityVersion.ToString() || !current.SequenceEqual(user.Roles.Order()))
+        if (user == null || user.IsBlocked || c.Principal?.FindFirstValue(ClaimTypes.NameIdentifier) != user.Id.ToString() || c.Principal?.FindFirstValue("session-version") != user.SecurityVersion.ToString() || !current.SequenceEqual(user.Roles.Order()))
         { c.RejectPrincipal(); await c.HttpContext.SignOutAsync(); }
         else if(c.Principal?.Identity is ClaimsIdentity identity && identity.Name!=user.FullName)
         { var old=identity.FindFirst(ClaimTypes.Name);if(old!=null)identity.RemoveClaim(old);identity.AddClaim(new(ClaimTypes.Name,user.FullName));c.ShouldRenew=true; }
